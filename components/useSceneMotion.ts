@@ -35,7 +35,6 @@ export function useSceneMotion(root: RefObject<HTMLDivElement | null>, reduced: 
 
         gsap.fromTo(".phone", { rotateY: -17, rotateZ: 7, y: 65 }, { rotateY: 0, rotateZ: -3, y: -20, ease: "none", scrollTrigger: { trigger: ".link-scene", start: "top 85%", end: "bottom 20%", scrub: .7 } });
         gsap.to(".link-route-line", { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: ".link-scene", start: "top 65%", end: "center center", scrub: .4 } });
-        gsap.from(".catalog-workspace", { y: 60, rotateX: 9, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".catalog-workspace", start: "top 83%", once: true } });
         gsap.utils.toArray<HTMLElement>(".sector-row").forEach((item, index) => {
           ScrollTrigger.create({ trigger: item, start: "top 55%", end: "bottom 45%", onEnter: () => setSegment(index), onEnterBack: () => setSegment(index) });
         });

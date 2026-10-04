@@ -9,6 +9,7 @@ import ComparisonScene from "./ComparisonScene";
 import VersionScene from "./VersionScene";
 import HistorySequence from "./HistorySequence";
 import CravadoMoment from "./CravadoMoment";
+import CatalogExperience from "./catalog/CatalogExperience";
 import { useSceneMotion } from "./useSceneMotion";
 
 const stages = [
@@ -62,29 +63,6 @@ function LaunchDialog({ open, close }: { open: boolean; close: () => void }) {
   </dialog>;
 }
 
-function Catalog({ onLaunch }: { onLaunch: () => void }) {
-  const [material, setMaterial] = useState(1);
-  const [finish, setFinish] = useState("Polido");
-  const [cuba, setCuba] = useState("Dupla");
-  const [size, setSize] = useState(220);
-  const [tone, setTone] = useState("Preto");
-  const [note, setNote] = useState("");
-  const tones = [["Branco", "Cinza claro"], ["Preto", "Grafite"], ["Preto e branco", "Grafite"]];
-  const materials = ["Branco Prime", "Preto São Gabriel", "Via Láctea"];
-  return <section className="catalog section-light" id="catalogo"><div className="container">
-    <Chapter number="07" light>CATÁLOGO CRAVA</Chapter><div className="catalog-heading"><h2>Seu catálogo também<br/><span className="text-muted">trabalha por você.</span></h2><p>No seu catálogo público, as escolhas viram<br/>uma solicitação bem organizada.</p></div>
-    <div className="catalog-workspace"><div className="workspace-top"><div><Symbol /><span>ESTÚDIO / SOB MEDIDA</span></div><span className="mono">CATÁLOGO INTERATIVO <span className="orange-dot" /></span></div><div className="catalog-body">
-      <div className={`catalog-specimen material-${material}`} data-tone={tones[material].indexOf(tone)}><div className="specimen-label"><span className="mono">01 — BANCADAS</span><span className="mono">VISTA TÉCNICA</span></div><div className="material-title" aria-hidden="true">{material === 0 ? "PRIME" : material === 1 ? <>SÃO<br/>GABRIEL</> : <>VIA<br/>LÁCTEA</>}</div><div className="catalog-drawing"><ProjectDrawing revised={size > 200} length={size * 10} double={cuba === "Dupla"} material={`catalog-${material}`} /></div><div className="specimen-bottom"><span className="mono">{materials[material]}<br/>{finish} / {(size / 100).toFixed(2).replace(".", ",")} × 0,60 m</span><span className="sample-square" /></div></div>
-      <div className="catalog-controls"><p className="mono muted">CONFIGURE A SUA SOLICITAÇÃO</p><h3>Bancada Gourmet</h3><fieldset><legend>01 / Material</legend><div className="material-options">{materials.map((m, i) => <button className={material === i ? "selected" : ""} aria-pressed={material === i} onClick={() => { setMaterial(i); setTone(tones[i][0]); }} key={m}><span className={`material-dot sample-${i}`} />{m}{material === i && <Check size={13} />}</button>)}</div></fieldset>
-      <fieldset className="tone-control"><legend>02 / Cor</legend><div className="segmented">{tones[material].map(color => <button key={color} className={tone === color ? "selected" : ""} aria-pressed={tone === color} onClick={() => setTone(color)}>{color}</button>)}</div></fieldset>
-      <div className="config-pair"><fieldset><legend>03 / Acabamento</legend><div className="segmented">{["Polido", "Escovado"].map(f => <button key={f} className={finish === f ? "selected" : ""} aria-pressed={finish === f} onClick={() => setFinish(f)}>{f}</button>)}</div></fieldset><fieldset><legend>04 / Cuba</legend><div className="segmented">{["Simples", "Dupla"].map(c => <button key={c} className={cuba === c ? "selected" : ""} aria-pressed={cuba === c} onClick={() => setCuba(c)}>{c}</button>)}</div></fieldset></div>
-      <fieldset className="measure-control"><legend>05 / Comprimento</legend><div><button aria-label="Diminuir comprimento" disabled={size <= 160} onClick={() => setSize(s => s - 10)}><Minus size={15}/></button><output>{(size / 100).toFixed(2).replace(".", ",")} <small>m</small></output><button aria-label="Aumentar comprimento" disabled={size >= 300} onClick={() => setSize(s => s + 10)}><Plus size={15}/></button></div><span className="mono">PROFUNDIDADE 0,60 m</span></fieldset>
-      <label className="catalog-observation"><span>06 / Observações</span><textarea value={note} onChange={e => setNote(e.target.value)} placeholder="Ex.: preferimos a borda reta" rows={2} maxLength={120}/></label>
-      <div className="request-summary"><FileText size={16}/><span>{materials[material]} · {tone} · {finish}<br/>Cuba {cuba.toLowerCase()} · {(size/100).toFixed(2).replace(".",",")} × 0,60 m{note && <><br/>Obs.: {note}</>}</span></div><LaunchButton onLaunch={onLaunch} variant="dark">Solicitar orçamento</LaunchButton></div>
-    </div></div><div className="catalog-request-preview"><div><span className="mono">SOLICITAÇÃO ORGANIZADA / DEMONSTRAÇÃO</span><strong>Da escolha do cliente ao projeto da empresa.</strong><p>{materials[material]} · {tone} · {(size/100).toFixed(2).replace(".",",")} m · {finish}</p></div><LaunchButton onLaunch={onLaunch} variant="dark">Criar projeto</LaunchButton></div><div className="catalog-bottom"><p>O cliente configura. Você recebe o contexto.<br/><strong>Uma solicitação de projeto, sem checkout.</strong></p><div className="catalog-route mono"><span>CATÁLOGO</span><ArrowRight size={16}/><span>SOLICITAÇÃO</span><ArrowRight size={16}/><span>PROJETO CRAVA</span></div></div>
-  </div></section>;
-}
-
 export default function CravaLanding() {
   const root = useRef<HTMLDivElement>(null);
   const heroTilt = useRef<HTMLDivElement>(null);
@@ -135,7 +113,7 @@ export default function CravaLanding() {
 
       <CravadoMoment />
       <section className="production"><div className="production-sticky"><div className="container production-container"><Chapter number="06">A VERSÃO CERTA. NO LUGAR CERTO.</Chapter><div className="production-arena"><div className="production-ring"/><div className="production-ring inner"/>{[{t:"ÁUDIO / 00:24",icon:AudioLines},{t:"FOTO / 03",icon:ImageIcon},{t:"MEDIDA ANTIGA",icon:Ruler},{t:"ALTERAÇÃO",icon:SlidersHorizontal},{t:"VERSÃO 01",icon:FileText},{t:"VERSÃO 02",icon:Layers3},{t:"OBSERVAÇÃO",icon:Plus},{t:"MENSAGEM DO CLIENTE",icon:MessageSquare}].map(({t,icon:Icon}) => <div className="production-bit" key={t}><Icon size={16}/><span className="mono">{t}</span></div>)}<div className="production-stamp"><span className="stamp-check"><Check size={38} strokeWidth={1.5}/></span><strong>CRAVADO</strong><div className="release-label"><span className="mono">VERSÃO 03</span><span className="mono">LIBERADA PARA PRODUÇÃO</span></div></div></div><h2>Na produção, só importa<br/><em>a versão certa.</em></h2><span className="production-caption mono">MENOS RUÍDO. MAIS CERTEZA.</span></div></div></section>
-      <Catalog onLaunch={open}/>
+      <CatalogExperience onLaunch={open}/>
       <HistorySequence />
       <section className="sectors" id="para-quem"><div className="container"><div className="sector-intro"><Chapter number="09">FEITO PARA QUEM FAZ.</Chapter><h2>Se é sob medida,<br/><strong>é para você.</strong></h2></div><div className="sector-content"><div className="sector-visual"><div className={`sector-sample ${sectors[sector].sample}`}><div className="sample-lines"/><span className="sample-id mono">MATERIAL STUDY / 0{sector+1}</span><span className="sample-big-number">0{sector+1}</span><span className="sample-caption mono">{sectors[sector].code}</span></div><p key={sector}>{sectors[sector].detail}</p><span className="mono sector-footnote">CADA NEGÓCIO TEM SEU JEITO.<br/>TODO PROJETO MERECE CLAREZA.</span></div><div className="sector-list">{sectors.map((s,i) => <button className={`sector-row ${sector === i ? "active" : ""}`} key={s.name} onMouseEnter={() => setSector(i)} onFocus={() => setSector(i)} onClick={() => setSector(i)} aria-pressed={sector === i}><span className="mono">0{i+1}</span><span>{s.name}</span><MoveUpRight size={24}/></button>)}</div></div></div></section>
 
