@@ -22,8 +22,10 @@ export function useSceneMotion(root: RefObject<HTMLDivElement | null>, reduced: 
 
         const chaos = gsap.timeline({ scrollTrigger: { trigger: ".chaos", start: "top top", end: "bottom bottom", scrub: .55 } });
         chaos.from(".message-fragment", { y: 100, scale: .82, opacity: 0, stagger: .065, duration: .2 }, 0)
+          .from(".chaos-attachments", { y: 22, opacity: 0, duration: .18 }, .2)
           .to(".chaos-title", { y: -30, opacity: .18, duration: .25 }, .18)
           .to(".message-fragment", { x: (i) => [80, -90, 65, -70][i], y: (i) => [75, 20, -75, -100][i], rotation: 0, scale: .65, opacity: 0, stagger: .025, duration: .3 }, .43)
+          .to(".chaos-attachments", { y: -16, opacity: 0, duration: .16 }, .44)
           .fromTo(".chaos-question", { y: 65, opacity: 0, scale: .95 }, { y: 0, opacity: 1, scale: 1, duration: .3 }, .58)
           .to(".chaos-line", { scaleY: 1, duration: .3 }, .68);
 
@@ -31,7 +33,6 @@ export function useSceneMotion(root: RefObject<HTMLDivElement | null>, reduced: 
         gsap.to(".story-progress-fill", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".story", start: "top top", end: "bottom bottom", scrub: true } });
         gsap.fromTo(".story-project", { rotateY: mobile ? 0 : -6, rotateX: 4 }, { rotateY: mobile ? 0 : 5, rotateX: 0, ease: "none", scrollTrigger: { trigger: ".story", start: "top top", end: "bottom bottom", scrub: .7 } });
 
-        gsap.from(".comparison-row", { clipPath: "inset(0 100% 0 0)", stagger: .13, duration: .85, ease: "power2.out", scrollTrigger: { trigger: ".comparison-table", start: "top 75%", once: true } });
         gsap.fromTo(".phone", { rotateY: -17, rotateZ: 7, y: 65 }, { rotateY: 0, rotateZ: -3, y: -20, ease: "none", scrollTrigger: { trigger: ".link-scene", start: "top 85%", end: "bottom 20%", scrub: .7 } });
         gsap.to(".link-route-line", { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: ".link-scene", start: "top 65%", end: "center center", scrub: .4 } });
         gsap.from(".catalog-workspace", { y: 60, rotateX: 9, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".catalog-workspace", start: "top 83%", once: true } });
@@ -51,4 +52,5 @@ export function useSceneMotion(root: RefObject<HTMLDivElement | null>, reduced: 
     return () => { mm.revert(); ctx.revert(); };
   }, [root, reduced, setStage, setSegment]);
 }
+
 
