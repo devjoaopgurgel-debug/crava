@@ -1,0 +1,20 @@
+.sectors{transition:background-color .65s cubic-bezier(.22,1,.36,1)}
+.sectors:has(.sector-sample.wood){background:#242725}.sectors:has(.sector-sample.glass){background:#1d2a2c}.sectors:has(.sector-sample.metal){background:#22282b}.sectors:has(.sector-sample.print){background:#282724}
+.sector-sample{background:radial-gradient(ellipse at 40% 25%,#46504a,#28332f 75%);border-color:#ffffff2a;color:#d6ddd4}
+.sector-sample.wood{background:radial-gradient(ellipse at 40% 25%,#544a39,#302c24 75%)}.sector-sample.glass{background:radial-gradient(ellipse at 40% 25%,#546c69,#293e3d 75%)}.sector-sample.metal{background:radial-gradient(ellipse at 40% 25%,#535c5c,#2c3336 75%)}.sector-sample.print{background:radial-gradient(ellipse at 40% 25%,#61543e,#37352d 75%)}.sector-sample.custom{background:radial-gradient(ellipse at 40% 25%,#4f5453,#303436 75%)}
+.sector-material-study{position:absolute;inset:15px 0 0;width:100%;height:calc(100% - 15px);overflow:visible}
+.material-object{transform-origin:200px 180px;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.wood .material-object{transform:translateY(-2px) rotate(-2deg)}.glass .material-object{transform:translateY(-6px) rotate(2deg)}.metal .material-object{transform:translateY(2px) rotate(-1deg)}.print .material-object{transform:translateY(-2px) rotate(1deg)}
+.material-surface{fill:#c9cbc0;transition:fill .65s}.material-edge-back{fill:#767c71;transition:fill .65s}.material-edge-front{fill:#a5aa9c;transition:fill .65s}
+.material-edge-highlight{opacity:.38}.material-study-marks{opacity:.24}
+.material-grain{opacity:.46;transition:opacity .65s}.material-stone-veins{opacity:.45;transition:opacity .65s}
+.material-wood-grain,.material-glass-light,.material-brushing,.material-print-ink{opacity:0;transition:opacity .65s}
+.wood .material-surface{fill:#b18a58}.wood .material-edge-back{fill:#64472c}.wood .material-edge-front{fill:#8d673e}.wood .material-wood-grain{opacity:1}.wood .material-stone-veins{opacity:0}.wood .material-grain{opacity:.3}
+.glass .material-surface{fill:#a9cec3;fill-opacity:.38}.glass .material-edge-back{fill:#648c7f}.glass .material-edge-front{fill:#a2c7b8;fill-opacity:.7}.glass .material-stone-veins,.glass .material-grain{opacity:0}.glass .material-glass-light{opacity:1}.glass .material-edge-highlight{opacity:.72}
+.metal .material-surface{fill:#919e9f}.metal .material-edge-back{fill:#3f4b4d}.metal .material-edge-front{fill:#626f72}.metal .material-brushing{opacity:1}.metal .material-stone-veins{opacity:0}.metal .material-grain{opacity:.16}
+.print .material-surface{fill:#ce7844}.print .material-edge-back{fill:#605a4c}.print .material-edge-front{fill:#8a8071}.print .material-print-ink{opacity:1}.print .material-stone-veins{opacity:0}.print .material-grain{opacity:.2}
+.custom .material-surface{fill:#c6b99c}.custom .material-edge-back{fill:#756c5c}.custom .material-edge-front{fill:#a3967d}.custom .material-stone-veins{opacity:.2}
+.sector-sample .sample-big-number{font-size:45px;bottom:64px;left:20px;opacity:.16;z-index:1}.sector-sample .sample-id{opacity:.8}.sector-sample .sample-caption{z-index:2;color:#d5ddd5;border-color:#ffffff3a}
+.sector-row{color:#91a1a5}.sector-footnote{color:#93a5aa}
+@media(max-width:700px){.sector-visual{position:sticky;top:78px;z-index:2;background:#20292a;padding:12px;border:1px solid #ffffff1a;box-shadow:0 12px 20px #11191c33;gap:12px 16px;grid-template-columns:43% 1fr}.sector-sample{height:150px;padding:10px}.sector-material-study{inset:9px 0 0;height:calc(100% - 9px)}.sector-sample .sample-id{font-size:5px}.sector-sample .sample-big-number{font-size:27px;bottom:35px;left:11px}.sector-sample .sample-caption{font-size:5px;bottom:10px;left:10px;right:10px;padding-top:7px;letter-spacing:.02em}.sector-visual>p{font-size:12px;margin:0}.sector-footnote{font-size:6px}.sector-content{gap:24px}.sector-list{position:relative;z-index:1}.sector-row{min-height:66px}}
+@media(prefers-reduced-motion:reduce){.sectors,.material-object,.material-surface,.material-edge-back,.material-edge-front,.material-grain,.material-stone-veins,.material-wood-grain,.material-glass-light,.material-brushing,.material-print-ink{transition:none}}

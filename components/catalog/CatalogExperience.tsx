@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { useReducedMotionPreference as useReducedMotion } from "../useReducedMotionPreference";
 import { ArrowRight, ArrowUpRight, Box, Check, MousePointer2 } from "lucide-react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProductModel from "./ProductModel";
 import ProductConfigurator from "./ProductConfigurator";
 import RequestSummary, { type RequestPhase } from "./RequestSummary";
@@ -24,6 +26,10 @@ export default function CatalogExperience({ onLaunch }: { onLaunch: () => void }
   const material = getMaterial(config.material);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(frame);
+  }, [phase]);
   useEffect(() => { if (!inView || reduced) { tiltX.set(0); tiltY.set(0); } }, [inView, reduced, tiltX, tiltY]);
   const change = (patch: Partial<Configuration>) => {
     if (submitting.current) return;
@@ -35,7 +41,7 @@ export default function CatalogExperience({ onLaunch }: { onLaunch: () => void }
     submitting.current = true;
     setSnapshot({ ...config });
     setPhase("assembling");
-    timer.current = setTimeout(() => { setPhase("received"); submitting.current = false; }, reduced ? 0 : 720);
+    timer.current = setTimeout(() => { setPhase("received"); submitting.current = false; }, reduced ? 0 : 1150);
   };
   const edit = () => {
     setPhase("configuring"); setSnapshot(null);
@@ -44,7 +50,7 @@ export default function CatalogExperience({ onLaunch }: { onLaunch: () => void }
     controls?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "center" });
   };
 
-  return <section id="catalogo" ref={section} className={`catalog-experience ${phase === "received" ? "is-received" : ""}`} aria-labelledby="cx-title">
+  return <section id="catalogo" ref={section} className={`catalog-experience ${phase !== "configuring" ? "is-received" : ""}`} aria-labelledby="cx-title">
     <div className="cx-container">
       <div className="cx-chapter"><span>07</span><i/><span>CATÁLOGO CRAVA</span><span className="cx-chapter-end">ESCOLHAS QUE VIRAM PROJETO.</span></div>
       <div className="cx-intro"><h2 id="cx-title">O cliente escolhe.<br/><span>A CRAVA organiza.</span></h2><div><p>Materiais, medidas e acabamentos.<br/>Do seu catálogo para uma solicitação<br className="cx-desktop-break"/> com tudo no lugar.</p><span className="cx-label cx-try"><MousePointer2 size={13}/> EXPERIMENTE ABAIXO</span></div></div>
@@ -60,12 +66,12 @@ export default function CatalogExperience({ onLaunch }: { onLaunch: () => void }
             <div className="cx-stage-heading"><div><span className="cx-label">COLEÇÃO / 001</span><h3>Bancada Gourmet</h3></div><span className="cx-view-label cx-label"><span/> VISTA EM PERSPECTIVA</span></div>
             <span className="cx-stage-cross cx-cross-one" aria-hidden="true">+</span><span className="cx-stage-cross cx-cross-two" aria-hidden="true">+</span>
             <motion.div className="cx-model-camera" style={reduced ? undefined : { rotateX, rotateY }}>
-              <motion.div className="cx-stage-model" animate={{ scale: phase === "assembling" ? .9 : 1 }} transition={{ duration: reduced ? 0 : .55, ease: [.22, 1, .36, 1] }}>
+              <motion.div className="cx-stage-model" animate={{ scale: phase !== "configuring" ? .9 : 1, y: phase !== "configuring" ? -8 : 0 }} transition={{ duration: reduced ? 0 : .7, ease: [.22, 1, .36, 1] }}>
                 <ProductModel length={config.length} width={config.width} thickness={config.thickness} material={config.material} tone={config.tone} finish={config.finish} sink={config.sink} reducedMotion={reduced}/>
               </motion.div>
             </motion.div>
             <div className="cx-mobile-dimensions" aria-hidden="true"><span>{meters(config.length)} m</span><i/><span>{config.width} cm</span><i/><span>{config.thickness} cm</span></div>
-            <div className="cx-stage-caption"><div><span className="cx-label">{material.family}</span><strong>{material.name}</strong><p>{material.description}</p></div><span className={`cx-material-chip cx-swatch-${config.material}`} aria-hidden="true"/></div>
+            <div className="cx-stage-caption"><div><span className="cx-label">{material.family}</span><strong data-cx-origin="material">{material.name}</strong><p>{material.description}</p></div><span className={`cx-material-chip cx-swatch-${config.material}`} aria-hidden="true"/></div>
             <motion.div className="cx-stage-rule" initial={reduced ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 1.2, ease: [.22, 1, .36, 1] }}/>
           </div>
           <ProductConfigurator config={config} onChange={change} busy={phase === "assembling"} reducedMotion={reduced}/>

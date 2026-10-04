@@ -20,7 +20,7 @@ export default function CravadoMoment() {
           .fromTo(".cm-check", { scale: .36, opacity: 0, rotate: -30 }, { scale: 1, opacity: 1, rotate: 0, duration: .34, ease: "power3.out" }, 0)
           .fromTo(".cm-copy", { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: .34, ease: "power3.out" }, .18)
           .to(".cm-dark", { opacity: 1, duration: .3 }, .6)
-          .to(".cm-check", { scale: 2.7, opacity: 0, duration: .38, ease: "power2.in" }, .56)
+          .to(".cm-check", { scale: 1.12, duration: .28, ease: "power2.inOut" }, .64)
           .to(".cm-copy", { y: -75, opacity: 0, duration: .24, ease: "power2.in" }, .69);
       }, element);
       return () => ctx.revert();

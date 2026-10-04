@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionPreference as useReducedMotion } from "./useReducedMotionPreference";
 import { ArrowUpRight, ArrowRight, ArrowDown, Check, Plus, Minus, X, Menu, Link2, FileText, Layers3, SlidersHorizontal, ShieldCheck, Send, MoveUpRight, AudioLines, ImageIcon, Ruler, MessageSquare, Fingerprint, RotateCcw } from "lucide-react";
 import { ProjectDrawing } from "./ProjectDrawing";
 import ComparisonScene from "./ComparisonScene";
@@ -10,6 +11,7 @@ import VersionScene from "./VersionScene";
 import HistorySequence from "./HistorySequence";
 import CravadoMoment from "./CravadoMoment";
 import CatalogExperience from "./catalog/CatalogExperience";
+import SectorMaterialStudy from "./SectorMaterialStudy";
 import { useSceneMotion } from "./useSceneMotion";
 
 const stages = [
@@ -47,6 +49,7 @@ function LaunchButton({ onLaunch, children = "Iniciar agora", variant = "orange"
 function LaunchDialog({ open, close }: { open: boolean; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const reduced = useReducedMotion();
+
   useEffect(() => {
     const element = dialog.current;
     if (!open || !element) return;
@@ -76,6 +79,28 @@ export default function CravaLanding() {
   const [approved, setApproved] = useState(false);
 
   const reduced = useReducedMotion();
+  useEffect(() => {
+    if (!reduced || !root.current) return;
+    const rows = [...root.current.querySelectorAll<HTMLElement>(".sector-row")];
+    let observer: IntersectionObserver;
+    const observeCenter = () => {
+      observer?.disconnect();
+      const inset = Math.floor(window.innerHeight * .42);
+      observer = new IntersectionObserver(() => {
+        let closest = -1, distance = Infinity;
+        rows.forEach((row, index) => {
+          const rect = row.getBoundingClientRect();
+          const nextDistance = Math.abs(rect.top + rect.height / 2 - window.innerHeight / 2);
+          if (nextDistance < distance) { distance = nextDistance; closest = index; }
+        });
+        if (closest >= 0 && distance < window.innerHeight * .15) setSector(closest);
+      }, { rootMargin: `-${inset}px 0px -${inset}px 0px`, threshold: 0 });
+      rows.forEach(row => observer.observe(row));
+    };
+    observeCenter();
+    window.addEventListener("resize", observeCenter);
+    return () => { observer.disconnect(); window.removeEventListener("resize", observeCenter); };
+  }, [reduced]);
   useEffect(() => {
     const hero = root.current?.querySelector<HTMLElement>(".hero");
     if (!hero) return;
@@ -115,7 +140,7 @@ export default function CravaLanding() {
       <section className="production"><div className="production-sticky"><div className="container production-container"><Chapter number="06">A VERSÃO CERTA. NO LUGAR CERTO.</Chapter><div className="production-arena"><div className="production-ring"/><div className="production-ring inner"/>{[{t:"ÁUDIO / 00:24",icon:AudioLines},{t:"FOTO / 03",icon:ImageIcon},{t:"MEDIDA ANTIGA",icon:Ruler},{t:"ALTERAÇÃO",icon:SlidersHorizontal},{t:"VERSÃO 01",icon:FileText},{t:"VERSÃO 02",icon:Layers3},{t:"OBSERVAÇÃO",icon:Plus},{t:"MENSAGEM DO CLIENTE",icon:MessageSquare}].map(({t,icon:Icon}) => <div className="production-bit" key={t}><Icon size={16}/><span className="mono">{t}</span></div>)}<div className="production-stamp"><span className="stamp-check"><Check size={38} strokeWidth={1.5}/></span><strong>CRAVADO</strong><div className="release-label"><span className="mono">VERSÃO 03</span><span className="mono">LIBERADA PARA PRODUÇÃO</span></div></div></div><h2>Na produção, só importa<br/><em>a versão certa.</em></h2><span className="production-caption mono">MENOS RUÍDO. MAIS CERTEZA.</span></div></div></section>
       <CatalogExperience onLaunch={open}/>
       <HistorySequence />
-      <section className="sectors" id="para-quem"><div className="container"><div className="sector-intro"><Chapter number="09">FEITO PARA QUEM FAZ.</Chapter><h2>Se é sob medida,<br/><strong>é para você.</strong></h2></div><div className="sector-content"><div className="sector-visual"><div className={`sector-sample ${sectors[sector].sample}`}><div className="sample-lines"/><span className="sample-id mono">MATERIAL STUDY / 0{sector+1}</span><span className="sample-big-number">0{sector+1}</span><span className="sample-caption mono">{sectors[sector].code}</span></div><p key={sector}>{sectors[sector].detail}</p><span className="mono sector-footnote">CADA NEGÓCIO TEM SEU JEITO.<br/>TODO PROJETO MERECE CLAREZA.</span></div><div className="sector-list">{sectors.map((s,i) => <button className={`sector-row ${sector === i ? "active" : ""}`} key={s.name} onMouseEnter={() => setSector(i)} onFocus={() => setSector(i)} onClick={() => setSector(i)} aria-pressed={sector === i}><span className="mono">0{i+1}</span><span>{s.name}</span><MoveUpRight size={24}/></button>)}</div></div></div></section>
+      <section className="sectors" id="para-quem"><div className="container"><div className="sector-intro"><Chapter number="09">FEITO PARA QUEM FAZ.</Chapter><h2>Se é sob medida,<br/><strong>é para você.</strong></h2></div><div className="sector-content"><div className="sector-visual"><div className={`sector-sample ${sectors[sector].sample}`}><SectorMaterialStudy/><span className="sample-id mono">MATERIAL STUDY / 0{sector+1}</span><span className="sample-big-number">0{sector+1}</span><span className="sample-caption mono">{sectors[sector].code}</span></div><p key={sector}>{sectors[sector].detail}</p><span className="mono sector-footnote">CADA NEGÓCIO TEM SEU JEITO.<br/>TODO PROJETO MERECE CLAREZA.</span></div><div className="sector-list">{sectors.map((s,i) => <button className={`sector-row ${sector === i ? "active" : ""}`} key={s.name} onMouseEnter={() => setSector(i)} onFocus={() => setSector(i)} onClick={() => setSector(i)} aria-pressed={sector === i}><span className="mono">0{i+1}</span><span>{s.name}</span><MoveUpRight size={24}/></button>)}</div></div></div></section>
 
 
       <section className="benefit-note" aria-labelledby="benefit-title"><div className="container"><div><span className="mono">CLAREZA PARA FAZER / CONFIANÇA PARA ENTREGAR</span><h2 id="benefit-title">Menos dúvida.<br/>Menos retrabalho.<br/><em>Mais produção.</em></h2></div><p>Quando a decisão, a versão e os arquivos vivem no mesmo projeto, sua equipe sabe o que precisa produzir.</p></div></section>
@@ -123,19 +148,3 @@ export default function CravaLanding() {
     </main><footer className="site-footer"><div className="container"><Brand/><p>Se não tá cravado, não produz.</p><a href="https://www.instagram.com/cravabr/" target="_blank" rel="noopener noreferrer">@cravabr <ArrowUpRight size={16}/></a><span className="mono">© 2026 CRAVA</span></div></footer><LaunchDialog open={modal} close={() => setModal(false)}/>
   </div>;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

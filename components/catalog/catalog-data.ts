@@ -1,7 +1,7 @@
 export const materials = [
   { id: "prime", name: "Branco Prime", family: "SUPERFÍCIE UNIFORME", description: "Leveza visual. Uma superfície contínua, de grão delicado.", tones: ["Branco", "Off-white"] },
   { id: "gabriel", name: "Preto São Gabriel", family: "GRANITO NATURAL", description: "Profundidade e presença. Grãos minerais sobre uma base escura.", tones: ["Preto", "Grafite"] },
-  { id: "quartz", name: "Quartzo Claro", family: "TEXTURA MINERAL", description: "Veios suaves e nuances naturais. Cada detalhe tem seu ritmo.", tones: ["Neve", "Areia"] },
+  { id: "quartz", name: "Quartzo Claro", family: "TEXTURA MINERAL", description: "Grão fino, luz suave. Equilíbrio mineral em uma superfície uniforme.", tones: ["Neve", "Areia"] },
 ] as const;
 
 export type MaterialId = typeof materials[number]["id"];

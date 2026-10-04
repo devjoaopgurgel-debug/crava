@@ -159,3 +159,26 @@
 @media(max-width:380px){.cx-container{width:calc(100% - 32px)}.cx-intro h2{font-size:33px}.cx-configurator{padding-inline:18px}.cx-stage-caption{margin-top:-22px}.cx-workbench-bar{padding-inline:15px}.cx-workbench-bar>span{font-size:6.5px}}
 @media(max-width:650px) and (max-height:670px){.cx-stage{position:relative;top:auto}.cx-configurator{scroll-margin-top:85px}}
 @media(prefers-reduced-motion:reduce){.catalog-experience *,.catalog-experience *:before,.catalog-experience *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cx-model-camera{transform:none!important}}
+/* Final studio polish: warm limestone surfaces and clearly organized request fields. */
+.catalog-experience{--cx-paper:#f2efe8;--cx-muted:#59635d;--cx-line:#cbd0c3;background:#e9e6dd}
+.cx-workbench-bar,.cx-configurator,.cx-summary-received{background:var(--cx-paper)}
+.cx-stage{background:radial-gradient(ellipse at 42% 38%,#f4f1e9 0,#eae7df 48%,#dadcd2 100%)}
+.cx-intro h2>span{color:#717b72}.cx-stage-heading .cx-label,.cx-stage-caption p,.cx-dock-heading,.cx-dock-heading .cx-label,.cx-tabs>button,.cx-tabs>button>span,.cx-material-option small,.cx-finish-note,.cx-note-label span,.cx-dock-footer>span{color:#58645c}
+.cx-fields textarea{background:#f6f3eb;border-color:#c5cbbd}.cx-fields textarea::placeholder{color:#626f63}.cx-tabs,.cx-material-option,.cx-tone-options button,.cx-segments,.cx-sink-options>button{border-color:#cbd0c3}
+.cx-summary-content .cx-specification{grid-template-columns:1fr 1fr;gap:16px 22px}.cx-summary-content .cx-specification>div:nth-child(2){grid-column:1/-1}
+.cx-summary-content .cx-specification dd{font-size:12px}.cx-specification dt{font-size:9px;line-height:1.5}.cx-specification dd>span{display:block;color:#aab8ae;font-size:10px}.cx-specification dd>span:before{display:none}.cx-receipt .cx-specification dd>span{color:#586b5d}
+.cx-receipt .cx-specification dt,.cx-receipt-intro p,.cx-receipt-intro h3>span{color:#526357}
+.cx-assembly-caption{display:flex;align-items:center;gap:9px;color:#667561;font-size:8px;margin-top:24px}
+.cx-choice-flight{position:fixed;z-index:55;pointer-events:none;padding:5px 8px;margin:-5px -8px;background:#eeeae0;color:#26352b;border:1px solid #bdc8b7;border-radius:2px;box-shadow:0 5px 12px #16221915;font:500 12px/1.65 var(--font-body),sans-serif;overflow-wrap:anywhere;max-height:100px;overflow:hidden;transform-origin:0 0;will-change:transform}
+.cx-is-assembling .cx-specification dd{animation:cx-value-arrive .22s var(--cx-choice-delay) both}
+.cx-is-assembling .cx-receipt-intro h3,.cx-is-assembling .cx-receipt-intro p{opacity:.55}.cx-check-pending{background:#e1e5d8;color:#4b5c4d}.cx-is-assembling .cx-receipt-top>.cx-label:first-child{color:#667561}
+.cx-receipt-check{transition:background .3s,color .3s}.cx-receipt-actions button:disabled{opacity:.65}.cx-receipt-actions{min-height:75px}
+@keyframes cx-value-arrive{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.cx-summary-content .cx-specification{gap:13px 18px}}
+@media(max-width:650px){.cx-summary-content .cx-specification{grid-template-columns:1fr 1fr;gap:15px 18px}.cx-summary-content .cx-specification dd{font-size:13px}.cx-summary-content .cx-specification dt{font-size:10px}.cx-receipt-spec .cx-specification{grid-template-columns:1fr 1fr;gap:16px}.cx-receipt-spec .cx-specification>div:nth-child(2){grid-column:1/-1}.cx-choice-flight{font-size:12px}.cx-receipt-actions{min-height:190px}.cx-assembly-caption{margin-top:17px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.cx-is-assembling .cx-specification dd{opacity:1;transform:none}.cx-choice-flight{display:none}}
+/* Keep every measurement inside the studio at the largest permitted dimensions. */
+@media(max-width:850px){.cx-stage-model>svg{transform:none;transform-origin:center}}
+@media(max-width:650px){.cx-stage-caption{margin-top:0}.catalog-product-model text{font-size:26px}.cx-swatch-quartz{background:radial-gradient(ellipse at 30% 20%,#fff8,transparent 70%),repeating-conic-gradient(#e2dfd4 0% 25%,#dedccf 0% 50%) 0 0/2px 2px}}
+@media(max-width:650px){.cx-range-row input{height:44px;background-size:100% 4px;background-repeat:no-repeat;background-position:center}.cx-segments button{min-height:44px}.cx-dock-footer>button{width:44px;height:44px}}
+.cx-swatch-quartz{background:radial-gradient(ellipse at 30% 20%,#fff8,transparent 70%),repeating-conic-gradient(#e2dfd4 0% 25%,#dedccf 0% 50%) 0 0/2px 2px}
